@@ -43,39 +43,39 @@
 
 秋月電子 `106691`（T80-26 鉄粉コア、1個あたり $R_{DC} = 50\text{m}\Omega$ ）を 2並列で使用した場合、8A出力時は 1個あたり 4A を分担し、直流重畳後の合成実効インダクタンスは $L_{\text{eff}} \approx 29.5\mu\text{H}$ となります。
 
-* **インダクタ電流リップル（脈流分）**
+**インダクタ電流リップル（脈流分）**
 
-  ```math
-  \Delta I_L = \frac{(V_{IN} - V_{OUT}) \cdot V_{OUT}}{L_{\text{eff}} \cdot V_{IN} \cdot f} = \frac{(24 - 5) \times 5}{29.5 \times 10^{-6} \times 24 \times 130 \times 10^3} \approx \mathbf{1.03\text{ A}}
-  ```
+$$
+\Delta I_L = \frac{(V_{IN} - V_{OUT}) \cdot V_{OUT}}{L_{\text{eff}} \cdot V_{IN} \cdot f} = \frac{(24 - 5) \times 5}{29.5 \times 10^{-6} \times 24 \times 130 \times 10^3} \approx \mathbf{1.03\text{ A}}
+$$
 
-* **インダクタ電流ピーク値**
+**インダクタ電流ピーク値**
 
-  ```math
-  I_{Lp} = I_O + \frac{\Delta I_L}{2} = 8 + \frac{1.03}{2} \approx \mathbf{8.52\text{ A}}
-  ```
+$$
+I_{Lp} = I_O + \frac{\Delta I_L}{2} = 8 + \frac{1.03}{2} \approx \mathbf{8.52\text{ A}}
+$$
 
 ### 3-2. 入出力コンデンサ・出力リップル電圧
 
-* **入力コンデンサのリップル電流実効値**
+**入力コンデンサのリップル電流実効値**
 
-  ```math
-  I_{rms,\text{in}} \approx 1.2 \cdot \frac{V_{OUT}}{V_{IN}} \cdot I_O = 1.2 \times \frac{5}{24} \times 8 = \mathbf{2.00\text{ A}}
-  ```
+$$
+I_{rms,\text{in}} \approx 1.2 \cdot \frac{V_{OUT}}{V_{IN}} \cdot I_O = 1.2 \times \frac{5}{24} \times 8 = \mathbf{2.00\text{ A}}
+$$
 
-  * 対策：低インピーダンス電解コンデンサ `470μF / 35V`（許容リプル 1.76A）を **2並列**（`C3`, `C4`：合計許容リプル 3.52A）とし、IC直近に積層セラミック `4.7μF / 50V`（`C2`）を配置。
+* 対策：低インピーダンス電解コンデンサ `470μF / 35V`（許容リプル 1.76A）を **2並列**（`C3`, `C4`：合計許容リプル 3.52A）とし、IC直近に積層セラミック `4.7μF / 50V`（`C2`）を配置。
 
-* **出力コンデンサのリップル電流実効値**
+**出力コンデンサのリップル電流実効値**
 
-  ```math
-  I_{rms,\text{out}} = \frac{\Delta I_L}{2\sqrt{3}} = \frac{1.03}{2\sqrt{3}} \approx \mathbf{0.30\text{ A}}
-  ```
+$$
+I_{rms,\text{out}} = \frac{\Delta I_L}{2\sqrt{3}} = \frac{1.03}{2\sqrt{3}} \approx \mathbf{0.30\text{ A}}
+$$
 
-* **出力リップル電圧**（出力コンデンサ $ESR_{\text{out}} \approx 50\text{m}\Omega$ と仮定）
+**出力リップル電圧**（出力コンデンサ $ESR_{\text{out}} \approx 50\text{m}\Omega$ と仮定）
 
-  ```math
-  V_{rip} \approx \Delta I_L \cdot ESR_{\text{out}} = 1.03 \times 0.05 \approx \mathbf{51.5\text{ mV}_{p\text{-}p}}
-  ```
+$$
+V_{rip} \approx \Delta I_L \cdot ESR_{\text{out}} = 1.03 \times 0.05 \approx \mathbf{51.5\text{ mV}_{p\text{-}p}}
+$$
 
 ### 3-3. 位相補正・ソフトスタート・LED制限抵抗
 
@@ -91,27 +91,27 @@
 
   * 立ち上がり完了時間： $T_2 \approx \frac{C_{SS} \cdot 3.0\text{V}}{10\mu\text{A}} = \frac{0.1 \times 10^{-6} \times 3.0}{10 \times 10^{-6}} = \mathbf{30\text{ ms}}$
 
-* **動作確認LED（`D2`, `D4`）の電流制限抵抗**（5V駆動、 $V_F = 2.0\text{V}$ 、 $I_F = 10\text{mA}$ 設定時）
+**動作確認LED（`D2`, `D4`）の電流制限抵抗**（5V駆動、 $V_F = 2.0\text{V}$ 、 $I_F = 10\text{mA}$ 設定時）
 
-  ```math
-  R = \frac{V_{OUT} - V_F}{I_F} = \frac{5 - 2.0}{0.01} = \mathbf{300\ \Omega} \qquad \left(P_R = (5 - 2.0) \times 0.01 = \mathbf{0.03\text{ W}}\right)
-  ```
+$$
+R = \frac{V_{OUT} - V_F}{I_F} = \frac{5 - 2.0}{0.01} = \mathbf{300\ \Omega} \qquad \left(P_R = (5 - 2.0) \times 0.01 = \mathbf{0.03\text{ W}}\right)
+$$
 
 ## 4. 損失・発熱・熱設計（24V → 5V / 8A 連続時）
 
 ### 4-1. 各素子の損失計算
 
-* **SI-8050Y 単体損失 ( $P_d$ )**（ $V_f = 0.44\text{V}$ 、 $\eta = 84$ %）
+**SI-8050Y 単体損失 ( $P_d$ )**（ $V_f = 0.44\text{V}$ 、 $\eta = 84$ %）
 
-  ```math
-  P_d = V_{OUT} \cdot I_O \left(\frac{100}{\eta} - 1\right) - V_f \cdot I_O \left(1 - \frac{V_{OUT}}{V_{IN}}\right) = 40 \times 0.1905 - 3.52 \times 0.7917 \approx \mathbf{4.83\text{ W}}
-  ```
+$$
+P_d = V_{OUT} \cdot I_O \left(\frac{100}{\eta} - 1\right) - V_f \cdot I_O \left(1 - \frac{V_{OUT}}{V_{IN}}\right) = 40 \times 0.1905 - 3.52 \times 0.7917 \approx \mathbf{4.83\text{ W}}
+$$
 
-* **ショットキーダイオード `SBM1045VSS` 損失 ( $P_{D1}$ )**
+**ショットキーダイオード `SBM1045VSS` 損失 ( $P_{D1}$ )**
 
-  ```math
-  P_{D1} \approx V_f \cdot I_O \left(1 - \frac{V_{OUT}}{V_{IN}}\right) = 0.44 \times 8 \times \left(1 - \frac{5}{24}\right) \approx \mathbf{2.79\text{ W}}
-  ```
+$$
+P_{D1} \approx V_f \cdot I_O \left(1 - \frac{V_{OUT}}{V_{IN}}\right) = 0.44 \times 8 \times \left(1 - \frac{5}{24}\right) \approx \mathbf{2.79\text{ W}}
+$$
 
 * **インダクタ `100μH × 2並列` の銅損 ( $P_{cu}$ )**
 
@@ -119,21 +119,21 @@
 
   * 2個合計： $P_{cu,\text{total}} = 0.80 \times 2 = \mathbf{1.60\text{ W}}$
 
-* **基板全体の合計損失 ( $P_{\text{total}}$ )**
+**基板全体の合計損失 ( $P_{\text{total}}$ )**
 
-  ```math
-  P_{\text{total}} = P_d + P_{D1} + P_{cu,\text{total}} + P_R = 4.83 + 2.79 + 1.60 + 0.03 = \mathbf{9.25\text{ W}}
-  ```
+$$
+P_{\text{total}} = P_d + P_{D1} + P_{cu,\text{total}} + P_R = 4.83 + 2.79 + 1.60 + 0.03 = \mathbf{9.25\text{ W}}
+$$
 
 ### 4-2. ヒートシンクの熱計算
 
 `SI-8050Y` の熱抵抗 $\theta_{jc} = 6^\circ\text{C/W}$ 、フルモールドパッケージのため絶縁シート不要（ $\theta_i = 0^\circ\text{C/W}$ 、シリコングリス塗布）。
 
-* **推奨接合温度（ $T_{j,\max} = 125^\circ\text{C}$ ）に収めるための放熱器熱抵抗上限（周囲温度 $T_a = 40^\circ\text{C}$ 時）**
+**推奨接合温度（ $T_{j,\max} = 125^\circ\text{C}$ ）に収めるための放熱器熱抵抗上限（周囲温度 $T_a = 40^\circ\text{C}$ 時）**
 
-  ```math
-  \theta_{\text{fin}} \le \frac{T_{j,\max} - T_a}{P_d} - \theta_{jc} = \frac{125 - 40}{4.83} - 6 \approx \mathbf{11.6\ ^\circ\text{C/W}}
-  ```
+$$
+\theta_{\text{fin}} \le \frac{T_{j,\max} - T_a}{P_d} - \theta_{jc} = \frac{125 - 40}{4.83} - 6 \approx \mathbf{11.6\ ^\circ\text{C/W}}
+$$
 
 * **小型放熱器（ $\theta_{\text{fin}} = 12.1^\circ\text{C/W}$ ）装着時の到達温度目安（ $T_a = 40^\circ\text{C}$ ・8A連続時）**
 
